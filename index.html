@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Notes App with AI Summarisation</title>
+
+  <!-- Google Font (Canva-like) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+        <header>
+            <ul>
+              <li><a href="about.html">About page</a></li>
+            </ul>
+            
+        </header>
+
+
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>🧠 AI Notes</h2>
+      <button id="themeToggle">
+        <i class='bx bx-moon'></i> Dark Mode
+      </button>
+
+      <button id="themeToggle">
+        <i id="file"></i>📁 Creation Tools
+      </button>
+      
+      <button id="themeToggle">
+        <i id="Album"></i>🖼 Create Album
+      </button>
+      
+      <button id="themeToggle">
+        <i id="Resume"></i>📄 Create Resume
+      </button>
+      
+      <button id="themeToggle">
+        <i id="PDF"></i>📘 Create Notes PDF
+      </button>
+      
+      <button id="themeToggle">
+        <i id="Blogs"></i>✍️ Write Blog
+      </button>
+      
+      <button id="themeToggle">
+        <i id="Presentation"></i>📊 Create Presentation
+      </button>
+      
+      <button id="themeToggle">
+        <i id="AI Tools"></i>🤖 AI Smart Tools
+      </button>
+      
+      <button id="themeToggle">
+        <i id="Summary"></i>🧠 AI Summary
+      </button>
+      
+      <button id="themeToggle">
+        <i id="content"></i>🔁 Rewrite Content
+      </button>
+      
+      <button id="themeToggle">
+        <i id="esume Builder"></i>📝 Smart Resume Builder
+      </button>
+      
+      <button id="themeToggle">
+        <i id="Translate notes"></i>🌐 Translate Notes
+
+      </button>
+      
+      <button id="themeToggle">
+        <i id="creative tools"></i>🎨 Creative Tools
+      </button>
+      
+      <button id="themeToggle">
+        <i id="Idea Generator"></i>💡 Idea Generator
+      </button>
+      
+
+
+      
+    </aside>
+
+    <!-- Main App -->
+     <div class="container">
+    <main class="app">
+      <h1>Notes App</h1>
+
+      <textarea id="notes" placeholder="Write your notes here..."></textarea>
+
+      <button id="summariseBtn">
+        <span class="btn-text">Summarise with AI</span>
+        <span class="loader"></span>
+      </button>
+
+      <div class="summary">
+        <h2>Summary</h2>
+        <p id="summaryText">Your AI summary will appear here.</p>
+      </div>
+    </main>
+  </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+<style>
+
+  /* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Layout */
+body {
+  min-height: 100vh;
+  background : linear-gradient(135deg, #f6f7fb, #eceffd);
+}
+
+.container{
+
+  box-shadow: 1px 4px 20px 18px rgb(255, 192, 203);
+}
+
+.layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  padding: 24px;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar h2 {
+  margin-bottom: 24px;
+}
+
+.sidebar button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: #6366f1;
+  color: white;
+  cursor: pointer;
+}
+
+/* App Card */
+.app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+}
+
+/* Main Card */
+.app {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  margin: auto;
+  max-width: 600px;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+}
+
+/* Title */
+h1 {
+  margin-bottom: 20px;
+}
+
+/* Textarea */
+textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  outline: none;
+}
+
+/* Button */
+button {
+  margin-top: 18px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #7c7cff, #5b5bff);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+}
+
+.loader {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border: 3px solid white;
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Summary */
+.summary {
+  margin-top: 24px;
+  width: 100%;
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+/* Dark Mode */
+body.dark {
+  background: linear-gradient(135deg, #0f172a, #020617);
+}
+
+body.dark .app,
+body.dark .sidebar {
+  background: rgba(15, 23, 42, 0.75);
+  color: #e5e7eb;
+}
+
+body.dark textarea,
+body.dark .summary {
+  background: #020617;
+  color: white;
+}
+
+h2{
+  box-shadow: 8px 2px 8px  red;
+}
